@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "*.oel": "xml",
+        "*.wlua": "lua",
+        "*.fx": "hlsl",
+        ".anm2": "xml"
+    },
+    "Lua.addonManager.enable": true
+}
