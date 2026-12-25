@@ -40,11 +40,72 @@ local function InitMod()
 	---@field Icon Sprite?
 	---@field StaticIconPosition boolean?
 	---@field Color Color?
-	---@field IgnoreFlags EntityFlag?
+	---@field IgnoreFlags EntityFlag | integer | nil
 	---@field CustomTargetCheck boolean?
+
+	---@alias StatusEffectCallbackHandler fun(callbacks, entity: Entity, statusEffects: StatusEffects, ...)
+
+	---@class StatusEffectLibraryClass : ModReference
+	---@field Version number
+	---@field BOSS_STATUS_EFFECT_COOLDOWN integer
+	---@field StatusColor table<string, Color>
+	---@field StatusFlag table<string, StatusFlag>
+	---@field BitflagToStatusFlag table<StatusFlag, string>
+	---@field NUM_STATUS_EFFECTS integer
+	---@field StatusConfig table<string, StatusConfig>
+	---@field AddedCallbacks table<ModCallbacks, function[]>
+	---@field Callbacks StatusEffectCallbacks
+	---@field EntityData table<integer, StatusEffects>
+	---@field CallbackPriority table<string, integer>
+	---@field Utils StatusEffectUtils
+	---@field CallbackHandlers table<StatusEffectCallbackID, StatusEffectCallbackHandler>
+	--- methods
+	---@field GetStatusEffects fun(ent: Entity) : StatusEffects
+	---@field GetStatusEffectData fun(ent: Entity, statusFlag: StatusFlag) : StatusEffectData?
+	---@field RegisterStatusEffect fun(identifier: string, icon?: Sprite, color?: Color, ignoreFlags?: EntityFlag | integer, customTargetCheck?: boolean, staticIconPosition?: boolean)
+	---@field AddStatusEffect fun(ent: Entity, statusFlag : StatusFlag, duration: integer, source: EntityRef, color?: Color, customData?: table, calledInLoop?: boolean)
+	---@field RemoveStatusEffect fun(ent: Entity, statusFlag: StatusFlag)
+	---@field HasStatusEffect fun(ent: Entity, statusFlag: StatusFlag)
+	---@field ClearStatusEffects fun(ent: Entity)
+	---@field IsValidTarget fun(ent: Entity) : boolean
+	---@field GetStatusEffectCountdown fun(ent: Entity, statusFlag: StatusFlag) : integer
+	---@field SetStatusEffectCountdown fun(ent: Entity, statusFlag: StatusFlag, countdown: integer)
+	---@field HasAnyVanillaStatusEffect fun(ent: Entity, onlyIcon?: boolean, bypassIgnore?: boolean) : boolean
+	---@field HasAnyCustomStatusEffect fun(ent: Entity) : boolean
+	---@field BossStatusEffectCooldown fun(npc: Entity)
+	--- callbacks
+	---@field package OnStatusEffectRender fun(_, ent: Entity, offset: Vector)
+	---@field package OnStatusEffectUpdate fun(_, ent: Entity)
+	---@field package OnEntityRemove fun(_, ent: Entity)
+
+
+	---@class StatusEffectUtils
+	---@field Log fun(id: string, ...)
+	---@field DebugLog fun(id: string, ...)
+	---@field ToList fun<T1,T2>(dict: table<T1,T2>) : T2[]
+	---@field HasBitFlags fun<flag: BitSet128 | integer | TearFlags>(flags: flag, checkFlag: flag) : boolean
+	---@field HasAnyBitFlags fun<flag: BitSet128 | integer | TearFlags>(flags: flag, checkFlag: flag) : boolean
+	---@field AddBitFlags fun<flag: BitSet128 | integer | TearFlags>(flags: flag, addFlag: flag) : flag
+	---@field RemoveBitFlags fun<flag: BitSet128 | integer | TearFlags>(flags: flag, removeFlag: flag) : flag
+	---@field CopySprite fun(sprite: Sprite) : Sprite
+	---@field GetSecondHandMultiplier fun() : number
+	---@field DeepCopy fun(tab: table) : table
+	---@field IsInParentChildChain fun(ent: Entity) : boolean
+	---@field IsOpenSegment fun(ent: Entity) : boolean
+	---@field GetLastParent fun(ent: Entity) : Entity, boolean
+
+
+	---@class StatusEffectCallbacks
+	---@field RegisteredCallbacks table<StatusEffectCallbackID, StatusCallback[]>
+	---@field ID table<string, StatusEffectCallbackID>
+	---@field AddPriorityCallback fun(id: StatusEffectCallbackID, priority: integer, func: function, ...)
+	---@field AddCallback fun(id: StatusEffectCallbackID, func: function, ...)
+	---@field RemoveCallback fun(id: StatusEffectCallbackID, func: function)
+	---@field FireCallback fun(id: StatusEffectCallbackID, ...)
 
 	---@alias StatusFlag integer
 
+	---@type StatusEffectLibraryClass
 	local StatusEffectLibrary = RegisterMod(("[%s] Status Effect Library"):format(Mod.Name), 1)
 	StatusEffectLibrary.Version = VERSION
 
@@ -261,6 +322,7 @@ local function InitFunctions()
 
 		--Auto-assigns FlipX, Scale, etc
 		local s1Metatable = getmetatable(sprite)
+		---@cast s1Metatable table
 		for key, value in pairs(s1Metatable.__propget) do
 			copySprite[key] = value(sprite)
 		end
@@ -838,7 +900,7 @@ local function InitFunctions()
 				allStatusEffects = allStatusEffects | bitmask
 			end
 		end
-		return StatusEffectLibrary.HasAnyBitFlags(curStatusEffects, allStatusEffects)
+		return StatusEffectLibrary.Utils.HasAnyBitFlags(curStatusEffects, allStatusEffects)
 	end
 
 	--#endregion
@@ -989,6 +1051,8 @@ local function InitFunctions()
 
 	--#endregion
 end
+
+---@cast StatusEffectLibrary StatusEffectLibraryClass
 
 if StatusEffectLibrary then
 	if StatusEffectLibrary.Version > VERSION then
