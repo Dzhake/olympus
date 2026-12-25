@@ -27,6 +27,7 @@ function mod.LoopInclude(tab, path)
     end
 end
 
+mod.Include("eid")
 mod.Include("helpers")
 
 local items = {

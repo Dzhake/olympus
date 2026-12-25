@@ -1,17 +1,16 @@
 -- this file is not included anywhere, it's used automatically by the language server
 
----@class _G
----@field EID { player: EntityPlayer }
-
 ---@alias EIDVarCallback fun(descObj: EID_DescObj) : any
 
 --todo: change to class, and add "not self dep", which execs only when the item is not owned
----@alias EIDVarCallbacks table<string, EIDVarCallback>
+---@class EIDInfo
+---@field vars table<string, EIDVarCallback>
+---@field ifNotOwned EIDVarCallback
 
 ---@class OlympusMod : ModReference
 ---@field Version string
 ---@field Log fun(obj: any)
----@field EIDVarsCallbacks table<string, EIDVarCallbacks>
+---@field EIDInfos table<string, EIDInfo>
 ---@field EIDModifierCondition fun(descObj: EID_DescObj) : boolean
 ---@field EIDModifierCallback fun(descObj: EID_DescObj) : EID_DescObj
 ---@field AddCollectible fun(collectibleType: CollectibleType, name: string, desc: string, lang: EID_LanguageCode?)
@@ -20,7 +19,7 @@
 ---@field helpers OlympusModHelpers
 ---@field Include fun(path: string)
 ---@field LoopInclude fun(tab:table, path:string)
----@field SetEIDVarsCallbacks fun(item: CollectibleType, value: EIDVarCallbacks)
+---@field SetEIDInfo fun(item: CollectibleType, value: EIDInfo)
 
 ---@class OlympusModHelpers
 ---@field Sources OlympusModSourceHelpers

@@ -14,9 +14,16 @@ local function InitEID()
         "#{{Blank}} {{ColorGray}}Probability is calculated as {{HalfHeart}}Half Red Hearts count x 5%" ..
         "#{{Heart}} All hearts dropped on room clear are doubled"
     )
-    mod.SetEIDVarsCallbacks(item, {
-        Chance = function(descObj)
-            return EID.player:GetHearts() * 5
+    mod.SetEIDInfo(item, {
+        vars = {
+            Chance = function(descObj)
+                return EID.player:GetHearts() * 5
+            end
+        },
+        ifNotOwned = function(descObj)
+            return
+                "#!!! If you do {{ColorRed}}NOT{{CR}} take this item:" ..
+                "#{{ArrowDown}} Your tears have half knockback"
         end
     })
 end
@@ -53,14 +60,15 @@ mod:AddCallback(ModCallbacks.MC_POST_ROOM_TRIGGER_CLEAR, c.PostRoomClear)
 -- weakness creeps
 ---@param entity Entity
 ---@param source EntityRef
-function c:OnEnemyDeath(entity, source)
+function c:OnEntityKill(entity, source)
     if not entity:IsActiveEnemy(true) then return end
     ---@type EntityPlayer | nil
     local player = mod.helpers.Sources.GetPlayerFromKill(entity, source)
     if player == nil or not player:HasCollectible(item) then return end
     local halfHearts = player:GetHearts()
 
-    if math.random(100) <= halfHearts * 5 then
+    if true then
+        --if math.random(100) <= halfHearts * 5 then
         local creep = Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.PLAYER_CREEP_RED, 0, entity.Position,
             Vector.Zero, player)
         creep:GetData().OlympusWeakenCreep = true
@@ -74,7 +82,7 @@ function c:OnEnemyDeath(entity, source)
     end
 end
 
-mod:AddCallback(ModCallbacks.MC_POST_ENTITY_KILL, c.OnEnemyDeath)
+mod:AddCallback(ModCallbacks.MC_POST_ENTITY_KILL, c.OnEntityKill)
 
 function c:UpdateEffect(creep)
     if not creep:GetData().OlympusWeakenCreep then return end
