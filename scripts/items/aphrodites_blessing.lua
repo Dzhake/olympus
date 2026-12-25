@@ -17,6 +17,7 @@ local function InitEID()
     mod.SetEIDInfo(item, {
         vars = {
             Chance = function(descObj)
+                ---@cast EID.player EntityPlayer
                 return EID.player:GetHearts() * 5
             end
         },
@@ -62,10 +63,10 @@ mod:AddCallback(ModCallbacks.MC_POST_ROOM_TRIGGER_CLEAR, c.PostRoomClear)
 ---@param source EntityRef
 function c:OnEntityKill(entity, source)
     if not entity:IsActiveEnemy(true) then return end
-    ---@type EntityPlayer | nil
     local player = mod.helpers.Sources.GetPlayerFromKill(entity, source)
     if player == nil or not player:HasCollectible(item) then return end
     local halfHearts = player:GetHearts()
+    ---@cast player Entity
 
     if true then
         --if math.random(100) <= halfHearts * 5 then

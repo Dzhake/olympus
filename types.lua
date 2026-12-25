@@ -1,3 +1,4 @@
+---@meta types
 -- this file is not included anywhere, it's used automatically by the language server
 
 ---@alias EIDVarCallback fun(descObj: EID_DescObj) : any

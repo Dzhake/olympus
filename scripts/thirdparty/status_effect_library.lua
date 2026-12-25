@@ -1,4 +1,4 @@
-local Mod = SELExample
+local Mod = OlympusMod
 
 local VERSION = 1.15 --1.1.5
 local game = Game()
