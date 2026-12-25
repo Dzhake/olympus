@@ -27,11 +27,16 @@ function mod.LoopInclude(tab, path)
     end
 end
 
-mod.Include("eid")
-mod.Include("helpers")
+local thirdparty = {
+    "status_effect_library"
+}
 
 local items = {
     "aphrodites_blessing"
 }
 
+
+mod.LoopInclude(thirdparty, "scripts.thirdparty")
+mod.Include("eid")
+mod.Include("helpers")
 mod.LoopInclude(items, "scripts.items")
