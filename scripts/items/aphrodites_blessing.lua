@@ -94,7 +94,7 @@ function c:UpdateEffect(creep)
             if enemy:GetWeaknessCountdown() > 0 then
                 enemy:SetWeaknessCountdown(90)
             else
-                enemy:AddWeakness(EntityRef(creep.SpawnerEntity), 90)
+                enemy:AddWeakness(EntityRef(creep.SpawnerEntity), 90, true)
             end
         end
     end
