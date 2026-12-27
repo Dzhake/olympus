@@ -1,5 +1,92 @@
 <sounds root="sfx/">
-    <sound name="Aphorodite's Blessing">
+    <sound name="Aphrodite's Blessing">
         <sample path="aphrodite/1.wav"/>
+        <sample path="aphrodite/2.wav"/>
+        <sample path="aphrodite/3.wav"/>
+        <sample path="aphrodite/4.wav"/>
+        <sample path="aphrodite/5.wav"/>
+        <sample path="aphrodite/6.wav"/>
+        <sample path="aphrodite/7.wav"/>
+        <sample path="aphrodite/8.wav"/>
+        <sample path="aphrodite/9.wav"/>
+        <sample path="aphrodite/10.wav"/>
+        <sample path="aphrodite/11.wav"/>
+        <sample path="aphrodite/12.wav"/>
+        <sample path="aphrodite/13.wav"/>
     </sound>
+    <sound name="Ares' Blessing">
+        <sample path="ares/1.wav"/>
+        <sample path="ares/2.wav"/>
+        <sample path="ares/3.wav"/>
+        <sample path="ares/4.wav"/>
+        <sample path="ares/5.wav"/>
+        <sample path="ares/6.wav"/>
+        <sample path="ares/7.wav"/>
+        <sample path="ares/8.wav"/>
+        <sample path="ares/9.wav"/>
+        <sample path="ares/10.wav"/>
+        <sample path="ares/11.wav"/>
+        <sample path="ares/12.wav"/>
+        <sample path="ares/13.wav"/>
+    </sound>
+    <sound name="Artemis' Blessing">
+        <sample path="artemis/1.wav"/>
+        <sample path="artemis/2.wav"/>
+        <sample path="artemis/3.wav"/>
+        <sample path="artemis/4.wav"/>
+        <sample path="artemis/5.wav"/>
+        <sample path="artemis/6.wav"/>
+        <sample path="artemis/7.wav"/>
+        <sample path="artemis/8.wav"/>
+        <sample path="artemis/9.wav"/>
+        <sample path="artemis/10.wav"/>
+        <sample path="artemis/11.wav"/>
+        <sample path="artemis/12.wav"/>
+    </sound>
+    <sound name="Athena's Blessing">
+        <sample path="athena/1.wav"/>
+        <sample path="athena/2.wav"/>
+        <sample path="athena/3.wav"/>
+        <sample path="athena/4.wav"/>
+        <sample path="athena/5.wav"/>
+        <sample path="athena/6.wav"/>
+    </sound>
+    <sound name="Demeter's Blessing">
+        <sample path="demeter/1.wav"/>
+        <sample path="demeter/2.wav"/>
+        <sample path="demeter/3.wav"/>
+        <sample path="demeter/4.wav"/>
+    </sound>
+    <sound name="Dionysus' Blessing">
+        <sample path="dionysus/1.wav"/>
+        <sample path="dionysus/2.wav"/>
+        <sample path="dionysus/3.wav"/>
+        <sample path="dionysus/4.wav"/>
+        <sample path="dionysus/5.wav"/>
+        <sample path="dionysus/6.wav"/>
+        <sample path="dionysus/7.wav"/>
+        <sample path="dionysus/8.wav"/>
+        <sample path="dionysus/9.wav"/>
+        <sample path="dionysus/10.wav"/>
+        <sample path="dionysus/11.wav"/>
+    </sound>
+    <sound name="Poseidon's Blessing">
+        <sample path="poseidon/1.wav"/>
+        <sample path="poseidon/2.wav"/>
+        <sample path="poseidon/3.wav"/>
+        <sample path="poseidon/4.wav"/>
+    </sound>
+    <sound name="Zeus' Blessing">
+        <sample path="zeus/1.wav"/>
+        <sample path="zeus/2.wav"/>
+        <sample path="zeus/3.wav"/>
+        <sample path="zeus/4.wav"/>
+        <sample path="zeus/5.wav"/>
+        <sample path="zeus/6.wav"/>
+        <sample path="zeus/7.wav"/>
+        <sample path="zeus/8.wav"/>
+        <sample path="zeus/9.wav"/>
+        <sample path="zeus/10.wav"/>
+    </sound>
+
 </sounds>

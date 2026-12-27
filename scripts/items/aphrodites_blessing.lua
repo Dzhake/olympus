@@ -1,7 +1,8 @@
 local mod = OlympusMod
-local item = Isaac.GetItemIdByName("Aphrodite's Blessing")
-local itemCurse = Isaac.GetItemIdByName("Aphrodite's Curse")
 local c = {}
+local ITEM_NAME = "Aphrodite's Blessing"
+local item = Isaac.GetItemIdByName(ITEM_NAME)
+local itemCurse = Isaac.GetItemIdByName("Aphrodite's Curse")
 
 local function InitEID()
     mod.AddCollectible(
@@ -27,7 +28,7 @@ local function InitEID()
     mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
 end
 if EID then InitEID() end
-
+mod.Helpers.Audio.SetItemPickupSound(item, ITEM_NAME)
 
 -- double heart pickups
 local existing_pickups = {}

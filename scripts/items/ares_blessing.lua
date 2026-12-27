@@ -1,7 +1,9 @@
 local mod = OlympusMod
 local c = {}
-local item = Isaac.GetItemIdByName("Ares' Blessing")
+local ITEM_NAME = "Ares' Blessing"
+local item = Isaac.GetItemIdByName(ITEM_NAME)
 local itemCurse = Isaac.GetItemIdByName("Ares' Curse")
+
 local function InitEID()
     mod.AddCollectible(
         item,
@@ -26,7 +28,7 @@ local function InitEID()
     mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
 end
 if EID then InitEID() end
-
+mod.Helpers.Audio.SetItemPickupSound(item, ITEM_NAME)
 
 -- doom ----------------
 

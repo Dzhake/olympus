@@ -35,7 +35,7 @@ local thirdparty = {
 }
 
 local helpers = {
-    "sources", "util", "curses"
+    "sources", "util", "curses", "audio"
 }
 
 local status_effects = {

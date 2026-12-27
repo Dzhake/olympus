@@ -1,9 +1,9 @@
 local mod = OlympusMod
 ---@class ModHelpers
 local helpers = mod.Helpers
----@class OlympusModSourceHelpers
+---@class OlympusModCurseHelpers
 helpers.Curses = {}
----@class OlympusModSourceHelpers
+---@class OlympusModCurseHelpers
 local Curses = mod.Helpers.Curses
 
 --- Holds data used for creation of the curse
