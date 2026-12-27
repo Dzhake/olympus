@@ -5,6 +5,9 @@ local mod = OlympusMod
 
 mod.Version = "1.0.0"
 
+---@class ModHelpers
+mod.Helpers = {}
+
 function mod:Log(obj)
     print("[Olympus] " .. tostring(obj))
 end

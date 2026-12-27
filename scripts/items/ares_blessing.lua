@@ -1,6 +1,7 @@
 local mod = OlympusMod
 local c = {}
 local item = Isaac.GetItemIdByName("Ares' Blessing")
+local itemCurse = Isaac.GetItemIdByName("Ares' Curse")
 local function InitEID()
     mod.AddCollectible(
         item,
@@ -8,7 +9,7 @@ local function InitEID()
         "{{Damage}} Your tears have a {{BlinkGreen}}{Chance}%{{CR}} chance to inflict Doom." ..
         "#{{Blank}} {{ColorGray}}Chance is calculated as {{Damage}}Damage x 4%" ..
         "#{{Damage}} Doom deals x2 tear's damage after 3 seconds" ..
-        "#{{ArrowUp}} +5{{Damage}} when you revive, does not stack"
+        "#{{ArrowUp}} +5{{Damage}} if you revived have this run, does not stack"
     )
     mod.SetEIDInfo(item, {
         vars = {
@@ -19,10 +20,10 @@ local function InitEID()
         ifNotOwned = function()
             return
                 "#!!! If you do {{ColorRed}}NOT{{CR}} take this item:" ..
-                "#{{Timer}} Until you clear {{BlinkYellowRed}}10{{CR}} rooms:" ..
-                "#{{ArrowDown}} All of the damage dealt to enemies is dealt with {{BlinkYellowRed}}1.5{{CR}} seconds delay"
+                "#" .. EID:getDescriptionData(5, 100, itemCurse)[3]
         end
     })
+    mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
 end
 if EID then InitEID() end
 
@@ -32,7 +33,7 @@ if EID then InitEID() end
 function c:EntityTakeDmg(entity, amount, damageFlags, source, countdownFrames)
     if mod.ApplyingDoomDamage then return end
 
-    local player = mod.helpers.GetPlayerFromEntity(source.Entity)
+    local player = mod.Helpers.Sources.GetPlayerFromEntity(source.Entity)
     if not player then return end
     if player:HasCollectible(item) and entity:IsVulnerableEnemy() and
         math.random(100) <= player.Damage * 4
@@ -45,6 +46,7 @@ function c:EntityTakeDmg(entity, amount, damageFlags, source, countdownFrames)
             damageFlags = damageFlags,
             source = EntityRef(player),
             damageCountdown = countdownFrames,
+            visible = true,
         }
         mod:AddDoom(entity, effect)
     end

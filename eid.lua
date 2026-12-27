@@ -5,10 +5,21 @@ local game = Game()
 ---@type table<string, EIDInfo>
 mod.EIDInfos = {}
 
+-- for some reason EID calls modifiers before replacement pairs? anyway just implement our own replacement pairs system uhh
+---@type table<string, string>
+mod.EIDReplacements = {}
+
 ---@param item CollectibleType
 ---@param value EIDInfo
 function mod.SetEIDInfo(item, value)
-    mod.EIDInfos[mod.helpers.FullCollectibleItemString(item)] = value
+    mod.EIDInfos[mod.Helpers.Utils.FullCollectibleItemString(item)] = value
+end
+
+---@param item CollectibleType
+function mod.GetEIDInfo(item)
+    local str = mod.Helpers.Utils.FullCollectibleItemString(item)
+    if mod.EIDInfos[str] == nil then mod.EIDInfos[str] = {} end
+    return mod.EIDInfos[str]
 end
 
 ---@param descObj EID_DescObj
@@ -16,10 +27,20 @@ function mod.EIDModifierCondition(descObj)
     return mod.EIDInfos[descObj.fullItemString] ~= nil
 end
 
+---Replaces shorthand-representations of a character with the internal reference
+---@param text string
+---@return string
+local function replaceShortMarkupStrings(text)
+    for k, v in pairs(mod.EIDReplacements) do
+        text = string.gsub(text, k, v)
+    end
+    return text
+end
+
+
 ---@param descObj EID_DescObj
 function mod.EIDModifierCallback(descObj)
     local info = mod.EIDInfos[descObj.fullItemString]
-
     ---@type EntityPlayer
     local player = EID.player
 
@@ -27,12 +48,17 @@ function mod.EIDModifierCallback(descObj)
         descObj.Description = descObj.Description .. info.ifNotOwned(descObj)
     end
 
+    descObj.Description = replaceShortMarkupStrings(descObj.Description)
+
     for var, callback in pairs(info.vars) do
-        local result = callback(descObj)
-        if result ~= nil then
-            descObj.Description = EID:ReplaceVariableStr(descObj.Description, var, result)
+        local result, pluralize = callback(descObj)
+        descObj.Description = EID:ReplaceVariableStr(descObj.Description, var, result)
+        if type(result) == "number" and pluralize then
+            local pluralize_text = result > 1 and "s" or ""
+            descObj.Description = EID:ReplaceVariableStr(descObj.Description, var .. "Pluralize", pluralize_text)
         end
     end
+
     return descObj
 end
 
@@ -68,4 +94,7 @@ if EID then
     EID:addDescriptionModifier("OlympusVars", mod.EIDModifierCondition, mod.EIDModifierCallback)
 
     EID:addColor("ColorOlympusPink", KColor(0.89, 0.425, 0.793, 1))
+
+    mod.EIDReplacements["{OlympusCurseTimer}"] =
+    "Until you clear {{BlinkYellowRed}}{CurseRoomsCount}{{CR}} room{CurseRoomsCountPluralize}:"
 end

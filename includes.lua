@@ -34,13 +34,19 @@ local thirdparty = {
     "getdatacache",
 }
 
+local helpers = {
+    "sources", "util", "curses"
+}
+
 local status_effects = {
     "doom",
 }
 
 local items = {
     "aphrodites_blessing",
+    "aphrodites_curse",
     "ares_blessing",
+    "ares_curse",
 }
 
 --mod.Include("scripts.thirdparty.tearflagslib.main")
@@ -60,6 +66,6 @@ function mod:GetEntitySaveData(entity)
 end
 
 mod.Include("eid")
-mod.Include("helpers")
+mod.LoopInclude(helpers, "scripts.helpers")
 mod.LoopInclude(status_effects, "scripts.status_effects")
 mod.LoopInclude(items, "scripts.items")

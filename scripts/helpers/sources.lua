@@ -1,11 +1,10 @@
----@class OlympusMod
 local mod = OlympusMod
-local game = Game()
----@class OlympusModHelpers
-local helpers = {}
+---@class ModHelpers
+local helpers = mod.Helpers
 ---@class OlympusModSourceHelpers
 helpers.Sources = {}
-mod.helpers = helpers
+---@class OlympusModSourceHelpers
+local Sources = mod.Helpers.Sources
 
 ---@param source Entity | EntityRef | nil
 ---@return Entity | nil
@@ -19,7 +18,7 @@ end
 
 ---@param entity Entity | nil
 ---@return EntityPlayer?
-function helpers.GetPlayerFromEntity(entity)
+function Sources.GetPlayerFromEntity(entity)
     local visited = {}
 
     ---@param current Entity | nil
@@ -45,10 +44,10 @@ end
 ---@param source EntityRef
 ---@param extraSource Entity | nil
 ---@return EntityPlayer | nil
-function helpers.GetPlayerFromDamage(source, extraSource)
-    local player = helpers.GetPlayerFromEntity(getSourceEntity(source))
+function Sources.GetPlayerFromDamage(source, extraSource)
+    local player = Sources.GetPlayerFromEntity(getSourceEntity(source))
     if player then return player end
-    return helpers.GetPlayerFromEntity(getSourceEntity(extraSource))
+    return Sources.GetPlayerFromEntity(getSourceEntity(extraSource))
 end
 
 --[[local function getKeywordOwnerPlayer(entity)
@@ -69,21 +68,6 @@ end]]
 ---@param entity Entity
 ---@param killSource EntityRef
 ---@return EntityPlayer | nil
-function helpers.Sources.GetPlayerFromKill(entity, killSource)
-    return helpers.GetPlayerFromDamage(killSource, nil) -- or getKeywordOwnerPlayer(entity)
-end
-
----@param item CollectibleType
-function helpers.FullCollectibleItemString(item)
-    return "5.100." .. item
-end
-
----@param c1 Color
----@param c2 Color
-function helpers.colors_equal(c1, c2)
-    local clrz1 = c1:GetColorize()
-    local clrz2 = c2:GetColorize()
-    return c1.R == c2.R and c1.G == c2.G and c1.B == c2.B and c1.A == c2.A
-        and c1.RO == c2.RO and c1.GO == c2.GO and c1.BO == c2.BO
-        and clrz1.R == clrz2.R and clrz1.G == clrz2.G and clrz1.B == clrz2.B and clrz1.A == clrz2.A
+function Sources.GetPlayerFromKill(entity, killSource)
+    return Sources.GetPlayerFromDamage(killSource, nil) -- or getKeywordOwnerPlayer(entity)
 end

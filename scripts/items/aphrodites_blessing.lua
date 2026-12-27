@@ -1,5 +1,6 @@
 local mod = OlympusMod
 local item = Isaac.GetItemIdByName("Aphrodite's Blessing")
+local itemCurse = Isaac.GetItemIdByName("Aphrodite's Curse")
 local c = {}
 
 local function InitEID()
@@ -20,10 +21,10 @@ local function InitEID()
         ifNotOwned = function(descObj)
             return
                 "#!!! If you do {{ColorRed}}NOT{{CR}} take this item:" ..
-                "#{{Timer}} Until you clear {{BlinkYellowRed}}10{{CR}} rooms:" ..
-                "#{{ArrowDown}} Your tears have half knockback {{ColorOlympusPink}}<3{{CR}}"
+                "#" .. EID:getDescriptionData(5, 100, itemCurse)[3]
         end
     })
+    mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
 end
 if EID then InitEID() end
 
@@ -63,7 +64,7 @@ mod:AddCallback(ModCallbacks.MC_POST_ROOM_TRIGGER_CLEAR, c.PostRoomClear)
 ---@param source EntityRef
 function c:OnEntityKill(entity, source)
     if not entity:IsActiveEnemy(true) then return end
-    local player = mod.helpers.Sources.GetPlayerFromKill(entity, source)
+    local player = mod.Helpers.Sources.GetPlayerFromKill(entity, source)
     if player == nil or not player:HasCollectible(item) then return end
     local halfHearts = player:GetHearts()
 
