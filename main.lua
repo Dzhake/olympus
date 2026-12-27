@@ -1,12 +1,16 @@
----@type OlympusMod
+---@class OlympusMod : ModReference
 OlympusMod = RegisterMod("Olympus", 1)
+---@class OlympusMod
 local mod = OlympusMod
-local game = Game()
 
 mod.Version = "1.0.0"
 
 function mod:Log(obj)
     print("[Olympus] " .. tostring(obj))
+end
+
+function mod:DebugLog(obj)
+    Isaac.DebugString("[Olympus] " .. tostring(obj))
 end
 
 include("includes")

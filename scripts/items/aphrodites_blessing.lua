@@ -1,30 +1,27 @@
 local mod = OlympusMod
-local game = Game()
-
 local item = Isaac.GetItemIdByName("Aphrodite's Blessing")
-
 local c = {}
 
 local function InitEID()
     mod.AddCollectible(
         item,
         "Aphrodite's Blessing",
-        "{{Weakness}} Killed enemies have a {{ColorGold}}{Chance}%{{CR}} chance to leave a pool of white creep that {{ColorShinyPurple}}weakens{{CR}} enemies" ..
+        "{{Weakness}} Killed enemies have a {{BlinkGreen}}{Chance}%{{CR}} chance to leave a pool of white creep that {{ColorShinyPurple}}weakens{{CR}} enemies" ..
         --"#Weakened enemies are slowed slightly and take 2x damage from all sources. Enemies also have their damage reduced to half a heart" ..
-        "#{{Blank}} {{ColorGray}}Probability is calculated as {{HalfHeart}}Half Red Hearts count x 5%" ..
+        "#{{Blank}} {{ColorGray}}Chance is calculated as {{HalfHeart}}Half Red Hearts count x 5%" ..
         "#{{Heart}} All hearts dropped on room clear are doubled"
     )
     mod.SetEIDInfo(item, {
         vars = {
             Chance = function(descObj)
-                ---@cast EID.player EntityPlayer
                 return EID.player:GetHearts() * 5
             end
         },
         ifNotOwned = function(descObj)
             return
                 "#!!! If you do {{ColorRed}}NOT{{CR}} take this item:" ..
-                "#{{ArrowDown}} Your tears have half knockback"
+                "#{{Timer}} Until you clear {{BlinkYellowRed}}10{{CR}} rooms:" ..
+                "#{{ArrowDown}} Your tears have half knockback {{ColorOlympusPink}}<3{{CR}}"
         end
     })
 end
@@ -43,12 +40,15 @@ function c:PreRoomClear()
     end
 end
 
+local spawnedColor = Color(1, 0, 1, 1)
+spawnedColor:SetOffset(0.3, 0.3, 0.3)
 function c:PostRoomClear()
     if not PlayerManager.AnyoneHasCollectible(item) then return end
     for _, entity in pairs(Isaac.GetRoomEntities()) do
         if entity.Type == EntityType.ENTITY_PICKUP and entity.Variant == PickupVariant.PICKUP_HEART and not existing_pickups[GetPtrHash(entity)] then
-            Isaac.Spawn(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_HEART, entity.SubType,
+            local spawned = Isaac.Spawn(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_HEART, entity.SubType,
                 entity.Position + Vector(20, 0), Vector.Zero, entity.SpawnerEntity)
+            spawned:SetColor(spawnedColor, 60, 15, true, true)
         end
     end
     existing_pickups = {}
@@ -66,13 +66,14 @@ function c:OnEntityKill(entity, source)
     local player = mod.helpers.Sources.GetPlayerFromKill(entity, source)
     if player == nil or not player:HasCollectible(item) then return end
     local halfHearts = player:GetHearts()
-    ---@cast player Entity
 
-    if true then
-        --if math.random(100) <= halfHearts * 5 then
+    if math.random(100) <= halfHearts * 5 then
         local creep = Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.PLAYER_CREEP_RED, 0, entity.Position,
             Vector.Zero, player)
-        creep:GetData().OlympusWeakenCreep = true
+
+        ---@class EntityData
+        local entityData = mod:GetEntityData(creep)
+        entityData.OlympusWeakenCreep = true
         creep.SpriteScale = Vector(5, 5)
         creep:Update()
         creep:ToEffect():SetTimeout(300)
@@ -86,7 +87,7 @@ end
 mod:AddCallback(ModCallbacks.MC_POST_ENTITY_KILL, c.OnEntityKill)
 
 function c:UpdateEffect(creep)
-    if not creep:GetData().OlympusWeakenCreep then return end
+    if not mod:GetEntityData(creep).OlympusWeakenCreep then return end
     local enemies = Isaac.FindInRadius(creep.Position, 80, EntityPartition.ENEMY)
 
     for _, enemy in ipairs(enemies) do
@@ -94,7 +95,7 @@ function c:UpdateEffect(creep)
             if enemy:GetWeaknessCountdown() > 0 then
                 enemy:SetWeaknessCountdown(90)
             else
-                enemy:AddWeakness(EntityRef(creep.SpawnerEntity), 90, true)
+                enemy:AddWeakness(EntityRef(creep.SpawnerEntity), 90)
             end
         end
     end

@@ -1,7 +1,10 @@
+---@class OlympusMod
 local mod = OlympusMod
 local game = Game()
----@type OlympusModHelpers
-local helpers = { Sources = {} }
+---@class OlympusModHelpers
+local helpers = {}
+---@class OlympusModSourceHelpers
+helpers.Sources = {}
 mod.helpers = helpers
 
 ---@param source Entity | EntityRef | nil
@@ -9,10 +12,13 @@ mod.helpers = helpers
 local function getSourceEntity(source)
     if not source then return nil end
     if source.Entity then return source.Entity end
+    ---@cast source Entity
     if type(source.ToPlayer) == "function" then return source end
     return nil
 end
 
+---@param entity Entity | nil
+---@return EntityPlayer?
 function helpers.GetPlayerFromEntity(entity)
     local visited = {}
 

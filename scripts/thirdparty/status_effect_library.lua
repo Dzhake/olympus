@@ -47,7 +47,7 @@ local function InitMod()
 
 	---@alias StatusFlag integer
 
-	---@type StatusEffectLibraryClass
+	---@class StatusEffectLibraryClass : ModReference
 	local StatusEffectLibrary = RegisterMod(("[%s] Status Effect Library"):format(Mod.Name), 1)
 	StatusEffectLibrary.Version = VERSION
 
@@ -93,7 +93,7 @@ local function InitMod()
 	-- Unregister previous callbacks
 	for callback, funcs in pairs(CACHED_MOD_CALLBACKS or {}) do
 		for i = 1, #funcs do
-			StatusEffectLibrary:RemoveCallback(callback, funcs[i])
+			StatusEffectLibrary.Callbacks.RemoveCallback(callback, funcs[i])
 		end
 	end
 
@@ -104,6 +104,8 @@ end
 
 local function InitFunctions()
 	--#region Constants
+	---@class StatusEffectLibraryClass
+	StatusEffectLibrary = StatusEffectLibrary
 
 	---@enum StatusEffectCallbackID
 	StatusEffectLibrary.Callbacks.ID = {
@@ -994,7 +996,6 @@ local function InitFunctions()
 	--#endregion
 end
 
----@cast StatusEffectLibrary StatusEffectLibraryClass
 
 if StatusEffectLibrary then
 	if StatusEffectLibrary.Version > VERSION then

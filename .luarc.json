@@ -3,7 +3,7 @@
     "runtime.enableLuaJITExtensions": true,
     "workspace.library": [
         "c:\\Users\\Kirill\\.vscode\\extensions\\filloax.isaac-lua-api-vscode-1.18.2\\out\\emmylua\\repentogon",
-        "../external item descriptions_836319872/features/" //Assumes eid workshop version is next to this mod
+        "../external item descriptions_836319872/features/", //Assumes eid workshop version is next to this mod
     ],
     "diagnostics.globals": [
         "ActionTriggers",

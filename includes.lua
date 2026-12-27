@@ -1,8 +1,9 @@
+---@class OlympusMod
 local mod = OlympusMod
 
 ---Mimics include() but with a pcall safety wrapper and appropriate error codes if any are found
 function mod.Include(path)
-    Isaac.DebugString("[Furtherance] Loading " .. path)
+    mod:DebugLog("Loading " .. path)
     local wasLoaded, result = pcall(include, path)
     local errMsg = ""
     local foundError = false
@@ -28,15 +29,37 @@ function mod.LoopInclude(tab, path)
 end
 
 local thirdparty = {
-    "status_effect_library"
+    --keeping it as a ref but i'll do my own impl to have multiple stacks
+    --"status_effect_library",
+    "getdatacache",
+}
+
+local status_effects = {
+    "doom",
 }
 
 local items = {
-    "aphrodites_blessing"
+    "aphrodites_blessing",
+    "ares_blessing",
 }
 
-
+--mod.Include("scripts.thirdparty.tearflagslib.main")
 mod.LoopInclude(thirdparty, "scripts.thirdparty")
+
+---@param entity Entity
+---@return EntityData
+function mod:GetEntityData(entity)
+    -- Please access via the `GetDataCache` GLOBAL, don't put `GetDataCache` directly into your mod table.
+    return GetDataCache.GetEntityData(entity)
+end
+
+---@param entity Entity
+---@return EntitySaveData, boolean
+function mod:GetEntitySaveData(entity)
+    return EntitySaveStateManager.GetEntityData(mod, entity)
+end
+
 mod.Include("eid")
 mod.Include("helpers")
+mod.LoopInclude(status_effects, "scripts.status_effects")
 mod.LoopInclude(items, "scripts.items")
