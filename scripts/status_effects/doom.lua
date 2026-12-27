@@ -13,7 +13,7 @@ local c = {}
 ---@field source EntityRef
 
 ---@type Color
-local doomColor = Color(0, 0.5, 0, 1) --Color(0.5, 0, 0, 1)
+local doomColor = Color(0.51212121, 0, 0, 1)
 
 ---@param target Entity
 ---@param effect DoomEffect
@@ -27,27 +27,44 @@ end
 mod.ApplyingDoomDamage = false
 
 function c:OnStatusEffectUpdate(ent)
-    local data = mod:GetEntityData(ent).OlympusDoomEffects
+    ---@class EntityData
+    local data = mod:GetEntityData(ent)
     if not data then return end
+    local effects = data.OlympusDoomEffects
+    if not effects then return end
 
     local minFramesRemaining = -1
     local minDuration = -1
-    for i, effect in ipairs(data) do
+    for i, effect in ipairs(effects) do
         effect.framesRemaining = effect.framesRemaining - 1
         if effect.framesRemaining <= 0 then
             mod.ApplyingDoomDamage = true
             ent:TakeDamage(effect.damage, effect.damageFlags, effect.source, effect.damageCountdown)
             mod.ApplyingDoomDamage = false
-            table.remove(data, i)
-        elseif minFramesRemaining == -1 or effect.framesRemaining < minFramesRemaining then
+            table.remove(effects, i)
+        end
+
+        if minFramesRemaining == -1 or effect.framesRemaining < minFramesRemaining then
             minFramesRemaining = effect.framesRemaining
             minDuration = effect.duration
         end
     end
 
     if minFramesRemaining ~= -1 then
-        local lerp = minFramesRemaining / minDuration / 10 + 0.9
-        ent:SetColor(Color.Lerp(doomColor, ent:GetSprite().Color, lerp), 2, 1, false, false)
+        local colorParams = ent:GetColorParams()
+        for i, v in ipairs(colorParams) do
+            -- ik this is horrible and might break some mods, but i don't think there's a better way (apart from also using some custom priority and checking for it but i hope current implementation is enough)
+            if mod.helpers.colors_equal(v:GetColor(), doomColor) then
+                table.remove(colorParams, i)
+            end
+        end
+
+        if minFramesRemaining > 0 then
+            local colorParam = ColorParams(doomColor, 1, minDuration, true, false)
+            colorParam:SetLifespan(minDuration - minFramesRemaining)
+            table.insert(colorParams, colorParam)
+        end
+        ent:SetColorParams(colorParams)
     end
 end
 

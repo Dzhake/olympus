@@ -35,7 +35,7 @@ function c:EntityTakeDmg(entity, amount, damageFlags, source, countdownFrames)
     local player = mod.helpers.GetPlayerFromEntity(source.Entity)
     if not player then return end
     if player:HasCollectible(item) and entity:IsVulnerableEnemy() and
-        true -- math.random(100) <= player.Damage * 4
+        math.random(100) <= player.Damage * 4
     then
         ---@type DoomEffect
         local effect = {
