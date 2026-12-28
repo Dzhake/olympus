@@ -1,8 +1,7 @@
 local mod = OlympusMod
 local c = {}
-local ITEM_NAME = "Ares' Blessing"
-local item = Isaac.GetItemIdByName(ITEM_NAME)
-local itemCurse = Isaac.GetItemIdByName("Ares' Curse")
+local item = mod.Items.ARES_BLESSING
+local itemCurse = mod.Items.ARES_CURSE
 
 local function InitEID()
     mod.AddCollectible(
@@ -13,7 +12,7 @@ local function InitEID()
         "#{{Damage}} Doom deals x2 tear's damage after 3 seconds" ..
         "#{{ArrowUp}} +5{{Damage}} if you revived have this run, does not stack"
     )
-    mod.SetEIDInfo(item, {
+    mod.SetEIDInfo(item.Id, {
         vars = {
             Chance = function()
                 return EID.player.Damage * 4
@@ -22,13 +21,13 @@ local function InitEID()
         ifNotOwned = function()
             return
                 "#!!! If you do {{ColorRed}}NOT{{CR}} take this item:" ..
-                "#" .. EID:getDescriptionData(5, 100, itemCurse)[3]
+                "#" .. EID:getDescriptionData(5, 100, itemCurse.Id)[3]
         end
     })
     mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
 end
 if EID then InitEID() end
-mod.Helpers.Audio.SetItemPickupSound(item, ITEM_NAME)
+mod.Helpers.Audio.SetItemPickupSound(item.Id, item.Name)
 
 -- doom ----------------
 
@@ -37,7 +36,7 @@ function c:EntityTakeDmg(entity, amount, damageFlags, source, countdownFrames)
 
     local player = mod.Helpers.Sources.GetPlayerFromEntity(source.Entity)
     if not player then return end
-    if player:HasCollectible(item) and entity:IsVulnerableEnemy() and
+    if player:HasCollectible(item.Id) and entity:IsVulnerableEnemy() and
         math.random(100) <= player.Damage * 4
     then
         ---@type DoomEffect
@@ -75,7 +74,7 @@ end
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_REVIVE, c.onPlayerRevive)
 
 function c:evaluateCache(player, cacheFlags)
-    if not player:HasCollectible(item) then return end
+    if not player:HasCollectible(item.Id) then return end
     local data = mod:GetEntitySaveData(player)
     if not data.OlympusRevivesCount or data.OlympusRevivesCount < 1 then return end
     player.Damage = player.Damage + 5

@@ -1,0 +1,6 @@
+<ItemPools>
+    <Pool Name="olympus">
+        <Item Name="Aphrodite's Blessing" />
+        <Item Name="Ares' Blessing" />
+    </Pool>
+</ItemPools>

@@ -1,0 +1,5 @@
+<backdrops gfxroot="gfx/rooms/olympus/backdrop/" gridgfxroot="gfx/rooms/olympus/grid/"
+    effectsgfxroot="gfx/rooms/olympus/effects/">
+    <backdrop id="1" name="Olympus Backdrop" gfx="backdrop.png" props="" walls="1" wallvariants="1"
+        floors="1" floorvariants="1" />
+</backdrops>

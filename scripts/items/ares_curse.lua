@@ -1,6 +1,6 @@
 local mod = OlympusMod
 local c = {}
-local item = Isaac.GetItemIdByName("Ares' Curse")
+local item = mod.Items.ARES_CURSE
 local function InitEID()
     mod.AddCollectible(
         item,
@@ -11,14 +11,14 @@ local function InitEID()
 end
 if EID then InitEID() end
 
-mod.Helpers.Curses.RegisterCurse(item, 10)
+mod.Helpers.Curses.RegisterCurse(item.Id, 10)
 
 function c:EntityTakeDmg(entity, amount, damageFlags, source, countdownFrames)
     if mod.ApplyingDoomDamage then return end
 
     local player = mod.Helpers.Sources.GetPlayerFromEntity(source.Entity)
     if not player then return end
-    if player:HasCollectible(item) and entity:IsVulnerableEnemy() then
+    if player:HasCollectible(item.Id) and entity:IsVulnerableEnemy() then
         ---@type DoomEffect
         local effect = {
             framesRemaining = 90,

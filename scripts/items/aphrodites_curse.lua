@@ -1,6 +1,6 @@
 local mod = OlympusMod
 local c = {}
-local item = Isaac.GetItemIdByName("Aphrodite's Curse")
+local item = mod.Items.APHRODITES_CURSE
 local function InitEID()
     mod.AddCollectible(
         item,
@@ -11,12 +11,12 @@ local function InitEID()
 end
 if EID then InitEID() end
 
-mod.Helpers.Curses.RegisterCurse(item, 10)
+mod.Helpers.Curses.RegisterCurse(item.Id, 10)
 
 ---@param tear EntityTear
 function c:onTearUpdate(tear)
     local player = mod.Helpers.Sources.GetPlayerFromEntity(tear)
-    if not player or not player:HasCollectible(item) then return end
+    if not player or not player:HasCollectible(item.Id) then return end
     ---@class EntityData
     local data = mod:GetEntityData(tear)
     if data.OlympusAphoritesCurseApplied then

@@ -1,8 +1,7 @@
 local mod = OlympusMod
 local c = {}
-local ITEM_NAME = "Aphrodite's Blessing"
-local item = Isaac.GetItemIdByName(ITEM_NAME)
-local itemCurse = Isaac.GetItemIdByName("Aphrodite's Curse")
+local item = mod.Items.APHRODITES_BLESSING
+local itemCurse = mod.Items.APHRODITES_CURSE
 
 local function InitEID()
     mod.AddCollectible(
@@ -13,7 +12,7 @@ local function InitEID()
         "#{{Blank}} {{ColorGray}}Chance is calculated as {{HalfHeart}}Half Red Hearts count x 5%" ..
         "#{{Heart}} All hearts dropped on room clear are doubled"
     )
-    mod.SetEIDInfo(item, {
+    mod.SetEIDInfo(item.Id, {
         vars = {
             Chance = function(descObj)
                 return EID.player:GetHearts() * 5
@@ -22,19 +21,19 @@ local function InitEID()
         ifNotOwned = function(descObj)
             return
                 "#!!! If you do {{ColorRed}}NOT{{CR}} take this item:" ..
-                "#" .. EID:getDescriptionData(5, 100, itemCurse)[3]
+                "#" .. EID:getDescriptionData(5, 100, itemCurse.Id)[3]
         end
     })
     mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
 end
 if EID then InitEID() end
-mod.Helpers.Audio.SetItemPickupSound(item, ITEM_NAME)
+mod.Helpers.Audio.SetItemPickupSound(item.Id, item.Name)
 
 -- double heart pickups
 local existing_pickups = {}
 
 function c:PreRoomClear()
-    if not PlayerManager.AnyoneHasCollectible(item) then return end
+    if not PlayerManager.AnyoneHasCollectible(item.Id) then return end
     for _, entity in pairs(Isaac.GetRoomEntities()) do
         if entity.Type == EntityType.ENTITY_PICKUP and entity.Variant == PickupVariant.PICKUP_HEART then
             existing_pickups[GetPtrHash(entity)] = true
@@ -45,7 +44,7 @@ end
 local spawnedColor = Color(1, 0, 1, 1)
 spawnedColor:SetOffset(0.3, 0.3, 0.3)
 function c:PostRoomClear()
-    if not PlayerManager.AnyoneHasCollectible(item) then return end
+    if not PlayerManager.AnyoneHasCollectible(item.Id) then return end
     for _, entity in pairs(Isaac.GetRoomEntities()) do
         if entity.Type == EntityType.ENTITY_PICKUP and entity.Variant == PickupVariant.PICKUP_HEART and not existing_pickups[GetPtrHash(entity)] then
             local spawned = Isaac.Spawn(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_HEART, entity.SubType,
@@ -66,7 +65,7 @@ mod:AddCallback(ModCallbacks.MC_POST_ROOM_TRIGGER_CLEAR, c.PostRoomClear)
 function c:OnEntityKill(entity, source)
     if not entity:IsActiveEnemy(true) then return end
     local player = mod.Helpers.Sources.GetPlayerFromKill(entity, source)
-    if player == nil or not player:HasCollectible(item) then return end
+    if player == nil or not player:HasCollectible(item.Id) then return end
     local halfHearts = player:GetHearts()
 
     if math.random(100) <= halfHearts * 5 then

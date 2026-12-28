@@ -1,7 +1,11 @@
 <items gfxroot="gfx/items/" version="1">
-    <passive id="1" name="Aphrodite's Blessing" gfx="aphrodites_blessing.png" description="Weakens your foes" quality="3" />
-    <passive id="2" name="Aphrodite's Curse" gfx="aphrodites_curse.png" description="..but your enemies closer" quality="0" cache="knockback" />
-    <passive id="3" name="Ares' Blessing" gfx="ares_blessing.png" description="Dooms your foes" quality="3" cache="damage" />
-    <passive id="4" name="Ares' Curse" gfx="ares_curse.png" description="Dooms your foes" quality="0" cache="" />
+    <passive id="1" name="Aphrodite's Blessing" gfx="aphrodites_blessing.png"
+        description="You mog them all" quality="3" />
+    <passive id="2" name="Aphrodite's Curse" gfx="aphrodites_curse.png"
+        description="..but your enemies closer" quality="0" cache="knockback" />
+    <passive id="3" name="Ares' Blessing" gfx="ares_blessing.png"
+        description="'basically damage up'" quality="3" cache="damage" />
+    <passive id="4" name="Ares' Curse" gfx="ares_curse.png"
+        description="CPU sure takes its time to process damage" quality="0" />
 
 </items>

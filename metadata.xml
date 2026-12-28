@@ -1,8 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <metadata>
-	<name>olympus</name>
-	<directory>olympus</directory>
-	<description/>
-	<version>1.0</version>
-	<visibility/>
+    <name>olympus</name>
+    <directory>olympus</directory>
+    <id>3865049203</id>
+    <description>test desc</description>
+    <version>1.1</version>
+    <visibility>Private</visibility>
+    <tag id="Items"/>
+    <tag id="Rooms"/>
 </metadata>
-

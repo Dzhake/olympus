@@ -65,7 +65,8 @@ function mod:GetEntitySaveData(entity)
     return EntitySaveStateManager.GetEntityData(mod, entity)
 end
 
-mod.Include("eid")
+mod.Include("scripts.enums")
+mod.Include("scripts.eid")
 mod.LoopInclude(helpers, "scripts.helpers")
 mod.LoopInclude(status_effects, "scripts.status_effects")
 mod.LoopInclude(items, "scripts.items")
