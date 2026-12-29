@@ -15,3 +15,12 @@ mod.Items = {
     ARES_BLESSING = getCollectible("Ares' Blessing"),
     ARES_CURSE = getCollectible("Ares' Curse"),
 }
+
+---@type RoomConfigRoom[]
+---@diagnostic disable-next-line bug in the tboi extension
+mod.Rooms = RoomConfig.LoadStb(StbType.SPECIAL_ROOMS, 0, "olympus/00.special rooms.stb")
+if #mod.Rooms == 0 then
+    mod:Log("No olympus rooms loaded!")
+else
+    mod:Log("Succesfully loaded " .. #mod.Rooms .. " rooms!")
+end

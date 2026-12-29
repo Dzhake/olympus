@@ -5,7 +5,7 @@ local itemCurse = mod.Items.APHRODITES_CURSE
 
 local function InitEID()
     mod.AddCollectible(
-        item,
+        item.Id,
         "Aphrodite's Blessing",
         "{{Weakness}} Killed enemies have a {{BlinkGreen}}{Chance}%{{CR}} chance to leave a pool of white creep that {{ColorShinyPurple}}weakens{{CR}} enemies" ..
         --"#Weakened enemies are slowed slightly and take 2x damage from all sources. Enemies also have their damage reduced to half a heart" ..
@@ -24,7 +24,7 @@ local function InitEID()
                 "#" .. EID:getDescriptionData(5, 100, itemCurse.Id)[3]
         end
     })
-    mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
+    mod.Helpers.Curses.AddEIDInfo(item.Id, itemCurse.Id)
 end
 if EID then InitEID() end
 mod.Helpers.Audio.SetItemPickupSound(item.Id, item.Name)

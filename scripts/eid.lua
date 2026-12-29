@@ -1,6 +1,5 @@
 ---@class OlympusMod
 local mod = OlympusMod
-local game = Game()
 
 ---@type table<string, EIDInfo>
 mod.EIDInfos = {}
@@ -65,7 +64,7 @@ end
 -- Function for handling colors that fade between multiple different colors (rainbow, gold, tarot cloth purple)
 local function SwagColors(colors, maxAnimTime)
     maxAnimTime = maxAnimTime or 80
-    local animTime = game:GetFrameCount() % maxAnimTime
+    local animTime = mod.Game:GetFrameCount() % maxAnimTime
     local colorFractions = (maxAnimTime - 1) / #colors
     local subAnm = math.floor(animTime / (colorFractions + 1)) + 1
     local primaryColorIndex = subAnm % (#colors + 1)
@@ -86,6 +85,10 @@ end
 if EID then
     EID:setModIndicatorName("Olympus") --prevents issues with lib mods (that use RegisterMod) being added to the mod indicator
 
+    ---@param collectibleType CollectibleType
+    ---@param name string
+    ---@param desc string
+    ---@param lang string?
     function mod.AddCollectible(collectibleType, name, desc, lang)
         if not lang then lang = "en_us" end
         EID:addCollectible(collectibleType, desc, name, lang)

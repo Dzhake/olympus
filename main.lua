@@ -8,6 +8,13 @@ mod.Version = "1.0.0"
 ---@class ModHelpers
 mod.Helpers = {}
 
+mod.Game = Game()
+mod.HUD = mod.Game:GetHUD()
+mod.Level = mod.Game:GetLevel()
+mod.ItemConf = Isaac.GetItemConfig()
+mod.Seeds = mod.Game:GetSeeds()
+mod.ItemPool = mod.Game:GetItemPool()
+
 function mod:Log(obj)
     print("[Olympus] " .. tostring(obj))
 end

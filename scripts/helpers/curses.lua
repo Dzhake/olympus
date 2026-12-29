@@ -42,6 +42,9 @@ function Curses.GetCurseRoomsCount(descObj)
     return curses[itemId].duration, true
 end
 
+--- add curse variables for the specified item. Can add variables to the other items, and use curse's (curseCollectibleType) data for info like default curse duration.
+---@param collectibleType CollectibleType
+---@param curseCollectibleType CollectibleType
 function Curses.AddEIDInfo(collectibleType, curseCollectibleType)
     local eidInfo = mod.GetEIDInfo(collectibleType)
     if eidInfo.vars == nil then eidInfo.vars = {} end

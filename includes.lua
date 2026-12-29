@@ -67,6 +67,7 @@ end
 
 mod.Include("scripts.enums")
 mod.Include("scripts.eid")
+mod.Include("scripts.rooms")
 mod.LoopInclude(helpers, "scripts.helpers")
 mod.LoopInclude(status_effects, "scripts.status_effects")
 mod.LoopInclude(items, "scripts.items")

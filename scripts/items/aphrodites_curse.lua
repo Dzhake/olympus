@@ -3,7 +3,7 @@ local c = {}
 local item = mod.Items.APHRODITES_CURSE
 local function InitEID()
     mod.AddCollectible(
-        item,
+        item.Id,
         "Aphrodite's Curse",
         "{OlympusCurseTimer}" ..
         "#{{ArrowDown}} Your tears have no knockback {{ColorOlympusPink}}<3{{CR}}"

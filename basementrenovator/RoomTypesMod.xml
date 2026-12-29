@@ -1,7 +1,7 @@
 <data>
     <room Name="Olympus" Icon="roomicons/olympus.png" ShowInMenu="1">
-        <!--
-        <Gfx RoomGfx="Isaac's Room" BGPrefix="backdrops/saloon">
+        <Gfx RoomGfx="Planetarium" BGPrefix="backdrops/saloon">
+            <!--
             <Entity ID="1000" Image="../resources/gfx/grid/rocks_saloon.png" />
             <Entity ID="1001" Image="icons/FF/1001.0.0 - Bomb Rock Saloon.png" />
             <Entity ID="1002" Image="icons/FF/1002.0.0 - Pot Saloon.png" />
@@ -10,7 +10,7 @@
             <Entity ID="1011" Image="icons/FF/1011.0.0 - Fools Gold Saloon.png" />
             <Entity ID="1900" Image="icons/FF/1900.0.0 - Block Saloon.png" />
             <Entity ID="1901" Image="icons/FF/1901.0.0 - Tall Block Saloon.png" />
+            -->
         </Gfx>
-        -->
     </room>
 </data>

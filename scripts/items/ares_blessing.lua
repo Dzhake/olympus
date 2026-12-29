@@ -5,7 +5,7 @@ local itemCurse = mod.Items.ARES_CURSE
 
 local function InitEID()
     mod.AddCollectible(
-        item,
+        item.Id,
         "Ares' Blessing", --todo doom icon in eid
         "{{Damage}} Your tears have a {{BlinkGreen}}{Chance}%{{CR}} chance to inflict Doom." ..
         "#{{Blank}} {{ColorGray}}Chance is calculated as {{Damage}}Damage x 4%" ..
@@ -24,7 +24,7 @@ local function InitEID()
                 "#" .. EID:getDescriptionData(5, 100, itemCurse.Id)[3]
         end
     })
-    mod.Helpers.Curses.AddEIDInfo(item, itemCurse)
+    mod.Helpers.Curses.AddEIDInfo(item.Id, itemCurse.Id)
 end
 if EID then InitEID() end
 mod.Helpers.Audio.SetItemPickupSound(item.Id, item.Name)

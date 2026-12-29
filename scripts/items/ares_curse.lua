@@ -3,7 +3,7 @@ local c = {}
 local item = mod.Items.ARES_CURSE
 local function InitEID()
     mod.AddCollectible(
-        item,
+        item.Id,
         "Ares' Curse",
         "{OlympusCurseTimer}" ..
         "#{{ArrowDown}} All of the damage dealt to enemies is dealt with {{BlinkYellowRed}}3{{CR}} seconds delay"

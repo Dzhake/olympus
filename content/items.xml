@@ -4,7 +4,7 @@
     <passive id="2" name="Aphrodite's Curse" gfx="aphrodites_curse.png"
         description="..but your enemies closer" quality="0" cache="knockback" />
     <passive id="3" name="Ares' Blessing" gfx="ares_blessing.png"
-        description="'basically damage up'" quality="3" cache="damage" />
+        description="quadratic damage up" quality="3" cache="damage" />
     <passive id="4" name="Ares' Curse" gfx="ares_curse.png"
         description="CPU sure takes its time to process damage" quality="0" />
 

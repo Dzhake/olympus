@@ -62,7 +62,6 @@ function c:OnStatusEffectUpdate(ent)
 
         if minFramesRemaining > 0 then
             local colorParam = ColorParams(doomColor, 1, minDuration, true, false)
-            local lerp = minFramesRemaining / minDuration
             colorParam:SetLifespan(minDuration - minFramesRemaining)
             table.insert(colorParams, colorParam)
         end
@@ -72,16 +71,3 @@ end
 
 mod:AddPriorityCallback(ModCallbacks.MC_PRE_NPC_UPDATE, CallbackPriority.IMPORTANT,
     c.OnStatusEffectUpdate)
-
---[[
---todo sword icon
----@param ent Entity
----@param offset Vector
-function c:OnStatusEffectRender(ent, offset)
-    ---@type DoomEffects
-    local data = ent:GetData().OlympusDoomEffects
-    if not data then return end
-end
-
-mod:AddCallback(ModCallbacks.MC_POST_NPC_RENDER, c.OnStatusEffectRender)
-]]
