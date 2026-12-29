@@ -15,7 +15,7 @@ local function InitEID()
     mod.SetEIDInfo(item.Id, {
         vars = {
             Chance = function()
-                return EID.player.Damage * 4
+                return math.floor(EID.player.Damage * 4 + 0.5)
             end
         },
         ifNotOwned = function()

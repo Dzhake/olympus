@@ -3,23 +3,20 @@ local mod = OlympusMod
 local c = {}
 
 function c.postNewLevel()
-    mod:Log("Entered a new level!")
     if #mod.Rooms == 0 then return end
     --stage check (?)
     --random check
     local roomConfig = mod.Rooms[math.random(#mod.Rooms)]
-    mod:Log("Trying to generate olympus room....")
     for _, idx in ipairs(mod.Level:FindValidRoomPlacementLocations(roomConfig, Dimension.CURRENT, false, false)) do
         local roomDesc = mod.Level:TryPlaceRoom(roomConfig, idx)
         if roomDesc then
-            mod:Log("Succesfully placement olympus room at index " ..
-                roomDesc.SafeGridIndex .. " (we're at stage " .. mod.Level:GetStage() .. ")")
             ---@class EntitySaveData
             local player_savedata = mod:GetEntitySaveData(Isaac.GetPlayer(0))
             player_savedata.OlympusRoom = {
                 Idx = roomDesc.SafeGridIndex,
                 Stage = mod.Level:GetStage()
             }
+            mod:Log("Succesfully generated olympus room!")
 
             --[[if MinimapAPI then
                 MinimapAPI:AddRoom({
@@ -49,3 +46,18 @@ function mod.IsOlympusRoom(idx)
 end
 
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, c.postNewLevel)
+
+
+function c:preGetCollectible(itempooltype, decrease, seed)
+    local level = mod.Game:GetLevel()
+    local desc = level:GetCurrentRoomDesc()
+
+    if itempooltype == ItemPoolType.POOL_PLANETARIUM and mod.IsOlympusRoom(desc.SafeGridIndex) then
+        local pool = mod.Pools.Olympus
+        mod:Log("Swapping item :3")
+        math.randomseed(seed)
+        return pool[math.random(#pool)]
+    end
+end
+
+mod:AddCallback(ModCallbacks.MC_PRE_GET_COLLECTIBLE, c.preGetCollectible)
