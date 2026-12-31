@@ -54,10 +54,39 @@ function c:preGetCollectible(itempooltype, decrease, seed)
 
     if itempooltype == ItemPoolType.POOL_PLANETARIUM and mod.IsOlympusRoom(desc.SafeGridIndex) then
         local pool = mod.Pools.Olympus
-        mod:Log("Swapping item :3")
         math.randomseed(seed)
+        --todo proper pool (with savestate)
         return pool[math.random(#pool)]
     end
 end
 
 mod:AddCallback(ModCallbacks.MC_PRE_GET_COLLECTIBLE, c.preGetCollectible)
+
+function c:postPickupCollision(pickup, collider, low)
+    local level = mod.Game:GetLevel()
+    local desc = level:GetCurrentRoomDesc()
+    if not mod.IsOlympusRoom(desc.SafeGridIndex) then return end
+
+    for _, ent in ipairs(Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)) do
+        local curseItem = mod.Helpers.Curses.ItemToRespectiveCurse[ent.SubType]
+        if not curseItem then goto continue end
+        local entPickup = ent:ToPickup()
+        ---@cast entPickup EntityPickup
+        entPickup:Morph(entPickup.Type, entPickup.Variant, curseItem, false, false, true)
+        ::continue::
+    end
+end
+
+mod:AddCallback(ModCallbacks.MC_POST_PICKUP_COLLISION, c.postPickupCollision, PickupVariant.PICKUP_COLLECTIBLE)
+
+function c:onNewRoom()
+    local level = mod.Game:GetLevel()
+    local desc = level:GetCurrentRoomDesc()
+    if not mod.IsOlympusRoom(desc.SafeGridIndex) then return end
+    for i, ent in ipairs(Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)) do
+        ent:ToPickup().OptionsPickupIndex = i
+        mod:Log("Set OptionsPickupIndex to " .. i)
+    end
+end
+
+mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, c.onNewRoom)

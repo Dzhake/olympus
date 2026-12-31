@@ -24,7 +24,8 @@ local function InitEID()
                 "#" .. EID:getDescriptionData(5, 100, itemCurse.Id)[3]
         end
     })
-    mod.Helpers.Curses.AddEIDInfo(item.Id, itemCurse.Id)
+    mod.Helpers.Curses.SetCurseForItem(item.Id, itemCurse.Id)
+    mod.Helpers.Curses.AddEIDInfo(item.Id)
 end
 if EID then InitEID() end
 mod.Helpers.Audio.SetItemPickupSound(item.Id, item.Name)

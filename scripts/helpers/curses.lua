@@ -19,13 +19,13 @@ local Curses = mod.Helpers.Curses
 local RegisteredCurses = {}
 ---maps blessings to curses to find the default duration correctly
 ---@type table<CollectibleType, CollectibleType>
-local EIDItemReferences = {}
+Curses.ItemToRespectiveCurse = {}
 
 ---@param descObj EID_DescObj
 ---@return integer?, boolean @-1 if the player doesn't have the curse, amount of clears left otherwise
 function Curses.GetCurseRoomsCount(descObj)
     local itemId = descObj.ObjSubType
-    if EIDItemReferences[itemId] then itemId = EIDItemReferences[itemId] end
+    if Curses.ItemToRespectiveCurse[itemId] then itemId = Curses.ItemToRespectiveCurse[itemId] end
     local curseInfo = RegisteredCurses[itemId]
     if not curseInfo then return -1, true end
     local defaultDuration = curseInfo.duration
@@ -42,18 +42,19 @@ function Curses.GetCurseRoomsCount(descObj)
     return curses[itemId].duration, true
 end
 
---- add curse variables for the specified item. Can add variables to the other items, and use curse's (curseCollectibleType) data for info like default curse duration.
 ---@param collectibleType CollectibleType
 ---@param curseCollectibleType CollectibleType
-function Curses.AddEIDInfo(collectibleType, curseCollectibleType)
+function Curses.SetCurseForItem(collectibleType, curseCollectibleType)
+    Curses.ItemToRespectiveCurse[collectibleType] = curseCollectibleType
+end
+
+--- add curse variables for the specified item. Can add variables to the other items, and use curse's (curseCollectibleType) data for info like default curse duration.
+---@param collectibleType CollectibleType
+function Curses.AddEIDInfo(collectibleType)
     local eidInfo = mod.GetEIDInfo(collectibleType)
     if eidInfo.vars == nil then eidInfo.vars = {} end
     eidInfo.vars.CurseRoomsCount = Curses.GetCurseRoomsCount
     mod.SetEIDInfo(collectibleType, eidInfo)
-
-    if curseCollectibleType then
-        EIDItemReferences[collectibleType] = curseCollectibleType
-    end
 end
 
 ---@param collectibleType CollectibleType item that corresponds to the curse
